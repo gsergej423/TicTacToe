@@ -2,6 +2,19 @@
 
 class Program
 {
+    static bool IsDraw()
+    {
+        foreach (char cell in board)
+        {
+            if (cell == ' ')
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     static bool HasWon(char player)
     {
         return
@@ -75,23 +88,19 @@ class Program
             if (HasWon(currentPlayer))
             {
                 DrawBoard();
-
                 Console.WriteLine($"Победил игрок {currentPlayer}!");
-
                 return;
             }
 
-            if (Array.TrueForAll(board, cell => cell != ' '))
+            if (IsDraw())
             {
-                break;
+                DrawBoard();
+                Console.WriteLine("Ничья!");
+                return;
             }
 
             currentPlayer = currentPlayer == 'X' ? 'O' : 'X';
         }
-
-        DrawBoard();
-
-        Console.WriteLine("Раунд завершён.");
     }
 
     static void DrawBoard()
