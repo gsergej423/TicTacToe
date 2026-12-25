@@ -13,15 +13,7 @@ class Program
 
     static void Main()
     {
-        int first = ReadMove();
-
-        board[first] = currentPlayer;
-
-        Console.WriteLine("Клетка занята. Попробуйте выбрать её повторно.");
-
-        int second = ReadMove();
-
-        Console.WriteLine($"Принят ход в клетку {second + 1}.");
+        PlayGame();
     }
 
     static int ReadMove()
@@ -49,5 +41,53 @@ class Program
 
             return index;
         }
+    }
+
+    static void PlayGame()
+    {
+        while (!Array.TrueForAll(board, cell => cell != ' '))
+        {
+            DrawBoard();
+
+            int index = ReadMove();
+
+            board[index] = currentPlayer;
+
+            if (!Array.TrueForAll(board, cell => cell != ' '))
+            {
+                currentPlayer = currentPlayer == 'X' ? 'O' : 'X';
+            }
+        }
+
+        DrawBoard();
+
+        Console.WriteLine("Раунд завершён.");
+    }
+
+    static void DrawBoard()
+    {
+        Console.WriteLine();
+
+        for (int row = 0; row < 3; row++)
+        {
+            int start = row * 3;
+
+            Console.WriteLine(
+                $" {GetCell(start)} | {GetCell(start + 1)} | {GetCell(start + 2)} ");
+
+            if (row < 2)
+            {
+                Console.WriteLine("---+---+---");
+            }
+        }
+
+        Console.WriteLine();
+    }
+
+    static char GetCell(int index)
+    {
+        return board[index] == ' '
+            ? (char)('1' + index)
+            : board[index];
     }
 }
