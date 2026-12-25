@@ -2,6 +2,13 @@
 
 class Program
 {
+    static void ResetGame()
+    {
+        Array.Fill(board, ' ');
+
+        currentPlayer = 'X';
+    }
+
     static bool IsDraw()
     {
         foreach (char cell in board)
@@ -45,7 +52,26 @@ class Program
 
     static void Main()
     {
-        PlayGame();
+        while (true)
+        {
+            ResetGame();
+
+            PlayGame();
+
+            Console.Write("Сыграть ещё раз? (д/н): ");
+
+            string? answer = Console.ReadLine();
+
+            if (!string.Equals(
+                answer?.Trim(),
+                "д",
+                StringComparison.OrdinalIgnoreCase))
+            {
+                break;
+            }
+        }
+
+        Console.WriteLine("Спасибо за игру!");
     }
 
     static int ReadMove()
