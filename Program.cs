@@ -2,6 +2,25 @@
 
 class Program
 {
+    static bool HasWon(char player)
+    {
+        return
+
+            // Горизонтальные линии
+            (board[0] == player && board[1] == player && board[2] == player) ||
+            (board[3] == player && board[4] == player && board[5] == player) ||
+            (board[6] == player && board[7] == player && board[8] == player) ||
+
+            // Вертикальные линии
+            (board[0] == player && board[3] == player && board[6] == player) ||
+            (board[1] == player && board[4] == player && board[7] == player) ||
+            (board[2] == player && board[5] == player && board[8] == player) ||
+
+            // Диагональные линии
+            (board[0] == player && board[4] == player && board[8] == player) ||
+            (board[2] == player && board[4] == player && board[6] == player);
+    }
+
     static char[] board =
     {
         ' ', ' ', ' ',
@@ -45,7 +64,7 @@ class Program
 
     static void PlayGame()
     {
-        while (!Array.TrueForAll(board, cell => cell != ' '))
+        while (true)
         {
             DrawBoard();
 
@@ -53,10 +72,21 @@ class Program
 
             board[index] = currentPlayer;
 
-            if (!Array.TrueForAll(board, cell => cell != ' '))
+            if (HasWon(currentPlayer))
             {
-                currentPlayer = currentPlayer == 'X' ? 'O' : 'X';
+                DrawBoard();
+
+                Console.WriteLine($"Победил игрок {currentPlayer}!");
+
+                return;
             }
+
+            if (Array.TrueForAll(board, cell => cell != ' '))
+            {
+                break;
+            }
+
+            currentPlayer = currentPlayer == 'X' ? 'O' : 'X';
         }
 
         DrawBoard();
